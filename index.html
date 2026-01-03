@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLV Production – Bots, Sites & Marketing</title>
+
+    <style>
+        /* ====== RESET & BASE ====== */
+        html { scroll-behavior: smooth; margin: 0; padding: 0; }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #ffffff; line-height: 1.4; overflow-x: hidden;
+            background-color: #000; /* Fond de secours */
+        }
+
+        /* TECHNIQUE POUR IMAGE FIXE STABLE (PC & MOBILE) */
+        body::before {
+            content: "";
+            position: fixed; /* Reste stable */
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            /* Version PC par défaut */
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url("blv.png");
+            background-size: cover;
+            background-position: center center;
+            z-index: -1; /* Derrière le texte */
+        }
+
+        /* ====== HERO ====== */
+        header.hero {
+            min-height: 70vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; padding: 40px 20px;
+        }
+
+        h1 { font-size: 3.5rem; margin: 0; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; }
+        .sub-title { display: block; font-size: 1.4rem; color: #00bfff; margin-top: 10px; text-transform: uppercase; }
+
+        .intro-text { max-width: 700px; margin: 30px auto; font-size: 1.1rem; color: #e0e0e0; }
+        .intro-text h2 { color: #ffffff; font-size: 1.8rem; margin-bottom: 10px; }
+
+        .sommaire {
+            margin-top: 20px; display: inline-flex; flex-direction: column;
+            align-items: flex-start; gap: 10px; padding: 15px;
+            background: rgba(255, 255, 255, 0.05); border-radius: 10px;
+        }
+        .sommaire a { color: #ffffff; text-decoration: none; font-size: 1rem; transition: color 0.3s; }
+        .sommaire a:hover { color: #00bfff; }
+
+        /* ====== SECTIONS ====== */
+        .section { padding: 30px 20px; box-sizing: border-box; }
+        h3 { color: #00bfff; border-left: 5px solid #00bfff; padding-left: 15px; margin-bottom: 15px; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        ul li { margin-bottom: 8px; padding-left: 30px; position: relative; }
+        ul li::before { content: "➜"; position: absolute; left: 0; color: #00bfff; font-weight: bold; }
+
+        /* ====== GRILLE TARIFS ====== */
+        .tarif-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .tarif-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 191, 255, 0.2);
+        }
+        .tarif-card h4 { margin: 0 0 10px 0; color: #00bfff; text-transform: uppercase; font-size: 1.1rem; }
+        .price { display: block; font-size: 1.5rem; font-weight: bold; margin: 10px 0; color: #ffffff; }
+        .desc { font-size: 0.9rem; color: #ccc; margin-bottom: 10px; display: block; }
+
+        /* ====== CONTACT ====== */
+        .contact-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 80px 0;
+        }
+        .contact-info {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid #00bfff;
+            max-width: 500px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-info h3 { border-left: none; padding-left: 0; margin-bottom: 20px; font-size: 2rem; }
+        .contact-info p { margin: 10px 0; }
+
+        /* ====== RESPONSIVE PC ====== */
+        @media (min-width: 769px) {
+            .section { margin-left: 60px; max-width: 1000px; text-align: left; }
+            h3 { font-size: 2rem; }
+            ul li { font-size: 1.2rem; }
+            body { font-size: 1.1rem; }
+        }
+
+        /* ====== RESPONSIVE IPHONE (MOBILE) ====== */
+        @media (max-width: 768px) {
+            /* Change l'image fixe pour la version mobile */
+            body::before {
+                background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url("blvfond.png");
+                background-size: cover;
+                background-position: center center;
+            }
+
+            h1 { font-size: 2.2rem; }
+            .sub-title { font-size: 0.85rem; margin-top: 5px; } 
+
+            .section { margin: 0 auto; }
+            ul li { font-size: 1.15rem; margin-bottom: 10px; }
+            .tarif-card p { font-size: 1.1rem; }
+
+            .contact-info {
+                padding: 20px;
+                max-width: 290px;
+                border-radius: 15px;
+            }
+            .contact-info h3 { font-size: 1.5rem; }
+        }
+
+        footer { text-align: center; padding: 40px; font-size: 0.8rem; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>BLV Production</h1>
+        <span class="sub-title">Automatisations • Digital Marketing • Web</span>
+
+        <div class="intro-text">
+            <h2>Qui sommes-nous ?</h2>
+            <p>
+                Nous sommes une équipe experte en innovation technique. Nous créons des <strong>sites web</strong>, des <strong>robots (bots)</strong> intelligents et des <strong>tâches automatisées</strong> pour simplifier votre business et booster votre rentabilité grâce au marketing digital.
+            </p>
+        </div>
+
+        <nav class="sommaire">
+            <a href="#marketing">1 📈 Marketing & Publicité</a>
+            <a href="#bots">2 🤖 Bots & Automatisation</a>
+            <a href="#web">3 🌍 Développement Web</a>
+            <a href="#tarifs">4 🪙 Tarifs</a>
+            <a href="#contact">5 📩 Contact</a> 
+        </nav>
+    </header>
+
+    <section id="marketing" class="section">
+        <h3>📈 Marketing & Publicité</h3>
+        <ul>
+            <li>Gestion de campagnes Ads</li>
+            <li>Design de produits & visuels</li>
+            <li>Stratégie réseaux sociaux</li>
+            <li>Analyse ROI & Conversion</li>
+        </ul>
+    </section>
+
+    <section id="bots" class="section">
+        <h3>🤖 Bots & Automatisation</h3>
+        <ul>
+            <li>Modération Discord/Telegram</li>
+            <li>Systèmes d'alertes auto</li>
+            <li>Intégration IA (ChatGPT)</li>
+            <li>Scripts Python sur mesure</li>
+        </ul>
+    </section>
+
+    <section id="web" class="section">
+        <h3>🌍 Développement Web</h3>
+        <ul>
+            <li>Landing pages haute conversion</li>
+            <li>Sites vitrines & Portfolios</li>
+            <li>Design 100% Responsive</li>
+        </ul>
+    </section>
+
+    <section id="tarifs" class="section">
+        <h3>🪙 Nos Tarifs</h3>
+        
+        <h4>💻 SITES WEB (Haut de gamme)</h4>
+        <div class="tarif-grid">
+            <div class="tarif-card">
+                <h4>Site One-Page</h4>
+                <span class="desc">Idéal créateurs & freelances</span>
+                <span class="price">80€ – 150€</span>
+                <p>Design moderne, Contact, Mobile & PC.</p>
+            </div>
+            <div class="tarif-card">
+                <h4>Site Vitrine</h4>
+                <span class="desc">Parfait pour entreprises locales</span>
+                <span class="price">150€ – 300€</span>
+                <p>2-4 pages (Accueil, Services, À propos, Contact).</p>
+            </div>
+            <div class="tarif-card">
+                <h4>Site Personnalisé</h4>
+                <span class="desc">Design sur mesure</span>
+                <span class="price">300€ – 500€</span>
+                <p>Formulaires complexes, animations et design unique.</p>
+            </div>
+        </div>
+
+        <h4 style="margin-top:40px;">🤖 BOTS DISCORD & TELEGRAM</h4>
+        <div class="tarif-grid">
+            <div class="tarif-card">
+                <h4>Bot Simple</h4>
+                <span class="desc">Automatisation de base</span>
+                <span class="price">50€ – 100€</span>
+                <p>Réponses auto, commandes et messages programmés.</p>
+            </div>
+            <div class="tarif-card">
+                <h4>Bot Intermédiaire</h4>
+                <span class="desc">Gestion & Modération</span>
+                <span class="price">100€ – 200€</span>
+                <p>Alertes, formulaires et gestion de groupes.</p>
+            </div>
+            <div class="tarif-card">
+                <h4>Bot Avancé</h4>
+                <span class="desc">Logique complexe</span>
+                <span class="price">200€ – 400€</span>
+                <p>Alertes Crypto/Actions, API et IA personnalisée.</p>
+            </div>
+        </div>
+
+        <h4 style="margin-top:40px;">📈 MARKETING & AUTOMATISATION</h4>
+        <div class="tarif-grid">
+            <div class="tarif-card">
+                <h4>Auto. Simple</h4>
+                <span class="desc">Gain de temps direct</span>
+                <span class="price">100€ – 250€</span>
+                <p>Script Python pour tâches répétitives.</p>
+            </div>
+            <div class="tarif-card">
+                <h4>Auto. Avancée</h4>
+                <span class="desc">Workflow complet</span>
+                <span class="price">250€ – 600€</span>
+                <p>Scraping, analyse et outils de productivité.</p>
+            </div>
+            <div class="tarif-card">
+                <h4>Marketing Auto.</h4>
+                <span class="desc">Croissance & Leads</span>
+                <span class="price">300€ – 800€</span>
+                <p>Bots marketing, outils de croissance et dashboards.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="contact" class="contact-wrapper">
+        <section class="contact-info">
+            <h3>📩 Contact direct</h3>
+            <p><strong>Mail :</strong> blvproduction1@outlook.fr</p>
+            <p><strong>Instagram :</strong> @blvproduction1</p>
+            <p><strong>Tiktok :</strong> @blvproduction1</p>
+            <p style="font-size: 0.8rem; color: #00bfff; margin-top: 15px;">Réponse rapide garantie</p>
+        </section>
+    </div>
+
+    <footer>
+        ©BLV Production – Digital & Tech
+    </footer>
+
+</body>
+</html>
